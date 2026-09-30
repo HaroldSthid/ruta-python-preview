@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Processing canvas: size(200, 140), 1 unit = 5px, origin (0,0) at (560, 200) -->
+  <defs>
+    <pattern id="grid" x="560" y="200" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" x="560" y="200" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F4F4F5"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#1B1E22"/>
+
+  <!-- Canvas -->
+  <rect x="560" y="200" width="1000" height="700" fill="#0F1115"/>
+  <rect x="560" y="200" width="1000" height="700" fill="url(#grid)"/>
+  <rect x="560" y="200" width="1000" height="700" fill="url(#grid-major)"/>
+  <rect x="560" y="200" width="1000" height="700" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+
+  <!-- Axes: X grows right, Y grows DOWN -->
+  <line x1="560" y1="200" x2="1610" y2="200" stroke="#F4F4F5" stroke-width="3" marker-end="url(#arrow-x)"/>
+  <line x1="560" y1="200" x2="560" y2="950" stroke="#F4F4F5" stroke-width="3" marker-end="url(#arrow-x)"/>
+  <text x="1640" y="212" fill="#F4F4F5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700">X</text>
+  <text x="560" y="1005" fill="#F4F4F5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">Y</text>
+
+  <!-- Origin -->
+  <circle cx="560" cy="200" r="9" fill="#F4F4F5"/>
+  <text x="535" y="185" fill="#F4F4F5" font-family="Consolas, 'SFMono-Regular', monospace" font-size="30" font-weight="700" text-anchor="end">(0,0)</text>
+
+  <!-- X tick labels (every 20) -->
+  <g fill="rgba(244,244,245,0.4)" font-family="Consolas, 'SFMono-Regular', monospace" font-size="22" text-anchor="middle">
+    <text x="660" y="185">20</text>
+    <text x="760" y="185">40</text>
+    <text x="860" y="185">60</text>
+    <text x="960" y="185">80</text>
+    <text x="1060" y="185">100</text>
+    <text x="1160" y="185">120</text>
+    <text x="1260" y="185">140</text>
+    <text x="1360" y="185">160</text>
+    <text x="1460" y="185">180</text>
+  </g>
+
+  <!-- Y tick labels (every 20) -->
+  <g fill="rgba(244,244,245,0.4)" font-family="Consolas, 'SFMono-Regular', monospace" font-size="22" text-anchor="end">
+    <text x="545" y="308">20</text>
+    <text x="545" y="408">40</text>
+    <text x="545" y="508">60</text>
+    <text x="545" y="608">80</text>
+    <text x="545" y="708">100</text>
+    <text x="545" y="808">120</text>
+    <text x="545" y="908">140</text>
+  </g>
+
+  <!-- rect(70,20,40,20): top-left corner at (70,20) -->
+  <g stroke="#4B8BBE" stroke-width="2" stroke-dasharray="8,8" opacity="0.8">
+    <line x1="910" y1="300" x2="910" y2="200"/>
+    <line x1="910" y1="300" x2="560" y2="300"/>
+  </g>
+  <rect x="910" y="300" width="200" height="100" fill="rgba(75,139,190,0.25)" stroke="#4B8BBE" stroke-width="5" filter="url(#glow)"/>
+  <circle cx="910" cy="300" r="8" fill="#4B8BBE"/>
+  <text x="910" y="140" fill="#4B8BBE" font-family="Consolas, 'SFMono-Regular', monospace" font-size="30" font-weight="700" text-anchor="middle">x=70</text>
+  <text x="470" y="310" fill="#4B8BBE" font-family="Consolas, 'SFMono-Regular', monospace" font-size="30" font-weight="700" text-anchor="end">y=20</text>
+
+  <!-- ellipse(90,90,36,36): center at (90,90), diameter 36 -->
+  <g stroke="#FFD43B" stroke-width="2" stroke-dasharray="8,8" opacity="0.8">
+    <line x1="1010" y1="650" x2="1010" y2="200"/>
+    <line x1="1010" y1="650" x2="560" y2="650"/>
+  </g>
+  <circle cx="1010" cy="650" r="90" fill="#FFD43B" filter="url(#glow)"/>
+  <circle cx="1010" cy="650" r="8" fill="#0F1115"/>
+  <text x="1010" y="140" fill="#FFD43B" font-family="Consolas, 'SFMono-Regular', monospace" font-size="30" font-weight="700" text-anchor="middle">x=90</text>
+  <text x="470" y="660" fill="#FFD43B" font-family="Consolas, 'SFMono-Regular', monospace" font-size="30" font-weight="700" text-anchor="end">y=90</text>
+
+  <!-- Code labels -->
+  <rect x="1150" y="318" width="390" height="64" rx="10" fill="#0D0D1A" stroke="rgba(75,139,190,0.6)" stroke-width="2"/>
+  <text x="1345" y="361" fill="#F4F4F5" font-family="Consolas, 'SFMono-Regular', monospace" font-size="34" font-weight="700" text-anchor="middle">rect(70,20,40,20)</text>
+
+  <rect x="1130" y="618" width="420" height="64" rx="10" fill="#0D0D1A" stroke="rgba(255,212,59,0.6)" stroke-width="2"/>
+  <text x="1340" y="661" fill="#F4F4F5" font-family="Consolas, 'SFMono-Regular', monospace" font-size="34" font-weight="700" text-anchor="middle">ellipse(90,90,36,36)</text>
+
+  <!-- Up/down reminder -->
+  <text x="1600" y="360" fill="rgba(244,244,245,0.55)" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Y chico → arriba</text>
+  <text x="1600" y="660" fill="rgba(244,244,245,0.55)" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Y grande → abajo</text>
+</svg>
