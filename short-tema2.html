@@ -29,7 +29,9 @@
 
   .frame { display: flex; gap: 28px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.08); align-items: flex-start; flex-wrap: wrap; }
   .frame:last-of-type { border-bottom: none; }
-  .frame-visual { flex: 0 0 260px; background: #16162E; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; padding: 20px; min-height: 180px; }
+  .frame-visual { flex: 0 0 260px; background: #16162E; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; padding: 8px; min-height: 180px; overflow: hidden; }
+  .frame-visual img { max-width: 100%; height: auto; display: block; }
+  .frame-visual img + img { margin-top: 8px; }
   .frame-body { flex: 1 1 380px; }
   .frame-tag { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .frame-tag .num { width: 26px; height: 26px; background: #FFD43B; color: #0D0D1A; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -75,12 +77,18 @@
   <div class="head">
     <div class="eyebrow" style="color: #FFD43B;">Short · Fase 3 — Tema 2: Condicionales if</div>
     <h1>Tu código elige un camino</h1>
-    <p>Piloto de formato "Short" sobre Tema 2. Storyboard + guion de locución (4 frames, ~4 min) — no reemplaza la clase completa, es lo que se ve antes de entrar a los proyectos P2.A y P2.B.</p>
+    <p>Piloto de formato "Short" sobre Tema 2. Storyboard + guion de locución (4 frames, ~1 min) — no reemplaza la clase completa, es lo que se ve antes de entrar a los proyectos P2.A y P2.B.</p>
     <div class="meta">
-      <span class="badge dot">~4 min de video</span>
+      <span class="badge dot">~1 min de video</span>
       <span class="badge">1 sola idea</span>
       <span class="badge">Antes de tocar código</span>
     </div>
+  </div>
+
+  <div style="margin-bottom: 40px;">
+    <video controls playsinline preload="metadata" poster="img/t2-frame1-calle.jpg" style="width: 100%; display: block; background: #000; border: 1px solid rgba(255,255,255,0.1);">
+      <source src="video/short-tema2-final.mp4" type="video/mp4">
+    </video>
   </div>
 
   <div class="one-idea">
@@ -91,19 +99,15 @@
   <!-- FRAME 1 -->
   <div class="frame">
     <div class="frame-visual">
-      <svg width="180" height="140" viewBox="0 0 180 140">
-        <rect x="1" y="1" width="178" height="138" fill="#0D0D1A" stroke="rgba(255,255,255,0.15)"></rect>
-        <circle cx="90" cy="70" r="24" fill="#16162E" stroke="rgba(244,244,245,0.3)" stroke-dasharray="3,3"></circle>
-        <text x="90" y="75" fill="rgba(244,244,245,0.4)" font-size="20" font-family="monospace" text-anchor="middle">?</text>
-      </svg>
+      <img src="img/t2-frame1-calle.jpg" alt="Una calle que se parte en dos carriles, amarillo a la izquierda y verde a la derecha, con un conductor confundido en el cruce">
     </div>
     <div class="frame-body">
-      <div class="frame-tag"><span class="num">1</span><span class="time">0:00 – 0:40</span></div>
-      <h3>El gancho: "¿por qué mi color nunca cambiaba?"</h3>
-      <p>Alguien escribe un <code>if</code> para cambiar el color de una forma según una condición — pero el color queda siempre igual, pase lo que pase.</p>
+      <div class="frame-tag"><span class="num">1</span><span class="time">0:00 – 0:15</span></div>
+      <h3>El gancho: "¿por qué me sale un error de indentación?"</h3>
+      <p>Arranca con la metáfora: una calle que se parte en dos y un conductor que no sabe cuál carril es el suyo. Es lo que le pasa a Python cuando el <code>if</code> no tiene sangría.</p>
       <div class="script">
         <span class="label">Guion de locución</span>
-        "¿Alguna vez escribiste un 'if' para que algo cambiara de color y no pasaba nada, nunca? El problema casi nunca es la condición — es cómo Python sabe qué parte del código pertenece a cada camino. Vamos a ver eso en cuatro minutos."
+        "¿Alguna vez escribiste un 'if' y Python te soltó un error rarísimo de indentación? Imagínate una calle que se parte en dos: tú pusiste el letrero, pero el carro no sabe cuál carril es el suyo. Eso te pasó. Te explico."
       </div>
     </div>
   </div>
@@ -111,50 +115,32 @@
   <!-- FRAME 2 -->
   <div class="frame">
     <div class="frame-visual">
-      <svg width="180" height="140" viewBox="0 0 180 140">
-        <rect x="1" y="1" width="178" height="138" fill="#0D0D1A" stroke="rgba(255,255,255,0.15)"></rect>
-        <polygon points="90,15 115,40 90,65 65,40" fill="#16162E" stroke="#4B8BBE" stroke-width="1.5"></polygon>
-        <text x="90" y="44" fill="#4B8BBE" font-size="9" font-family="monospace" text-anchor="middle">x&gt;90?</text>
-        <line x1="65" y1="40" x2="30" y2="90" stroke="#FFD43B" stroke-width="1.5"></line>
-        <circle cx="30" cy="100" r="12" fill="#FFD43B"></circle>
-        <line x1="115" y1="40" x2="150" y2="90" stroke="#2FB350" stroke-width="1.5"></line>
-        <circle cx="150" cy="100" r="12" fill="#2FB350"></circle>
-      </svg>
+      <img src="img/t2-frame2-bifurcacion.jpg" alt="Diamante de decisión x > 90 con dos caminos: Verdadero hacia un círculo amarillo, Falso hacia un círculo verde">
     </div>
     <div class="frame-body">
-      <div class="frame-tag"><span class="num">2</span><span class="time">0:40 – 1:40</span></div>
-      <h3>La revelación: if / elif / else es una bifurcación</h3>
+      <div class="frame-tag"><span class="num">2</span><span class="time">0:15 – 0:29</span></div>
+      <h3>La revelación: if / else es una bifurcación</h3>
       <p>Un diamante de decisión con dos caminos: si la condición es verdadera, un círculo amarillo; si es falsa, uno verde. Nunca los dos a la vez.</p>
       <div class="script">
         <span class="label">Guion de locución</span>
-        "Un if es un cruce de caminos. Si la condición se cumple, el programa va por un lado y dibuja algo. Si no se cumple, va por el otro y dibuja otra cosa. Nunca los dos al mismo tiempo — es uno o el otro."
+        "Un if es un cruce de caminos. Si la condición se cumple, el carro toma el carril izquierdo y dibuja un círculo amarillo. Si no, toma el derecho y dibuja uno verde. Uno o el otro, nunca los dos."
       </div>
     </div>
   </div>
 
   <!-- FRAME 3 -->
   <div class="frame">
-    <div class="frame-visual" style="flex-direction: column; align-items: stretch; gap: 10px; padding: 16px;">
-      <div class="codeblock" style="margin: 0;">
-        <div class="col bad">
-          <div class="tag">No funciona</div>
-          <pre><span style="color:#5C4EE5;">if</span> x &gt; <span style="color:#FFD43B;">90</span>:
-<span style="color:#E24329;">fill</span>(<span style="color:#FFD43B;">255</span>,<span style="color:#FFD43B;">0</span>,<span style="color:#FFD43B;">0</span>)</pre>
-        </div>
-        <div class="col good">
-          <div class="tag">Funciona</div>
-          <pre><span style="color:#5C4EE5;">if</span> x &gt; <span style="color:#FFD43B;">90</span>:
-    <span style="color:#4B8BBE;">fill</span>(<span style="color:#FFD43B;">255</span>,<span style="color:#FFD43B;">0</span>,<span style="color:#FFD43B;">0</span>)</pre>
-        </div>
-      </div>
+    <div class="frame-visual" style="flex-direction: column;">
+      <img src="img/t2-frame3-carril.jpg" alt="Dos carreteras: a la izquierda un carro se sale del carril en rojo, a la derecha otro va dentro del carril en verde">
+      <img src="img/t2-frame3-codigo.jpg" alt="Código con if: sin sangría produce IndentationError, con 4 espacios funciona">
     </div>
     <div class="frame-body">
-      <div class="frame-tag"><span class="num">3</span><span class="time">1:40 – 2:40</span></div>
-      <h3>El truco mental: la sangría ES el camino</h3>
-      <p>Python no usa llaves <code>{ }</code> como otros lenguajes — usa la indentación (los espacios al principio de la línea) para saber qué pertenece a cada rama del <code>if</code>.</p>
+      <div class="frame-tag"><span class="num">3</span><span class="time">0:29 – 0:43</span></div>
+      <h3>El truco mental: la sangría ES el carril</h3>
+      <p>Python no usa llaves <code>{ }</code> como otros lenguajes — usa la indentación (los espacios al principio de la línea) para saber qué pertenece a cada rama del <code>if</code>. Un <code>fill()</code> pegado al borde, justo después del <code>if</code>, lanza <code>IndentationError: expected an indented block</code>.</p>
       <div class="script">
         <span class="label">Guion de locución</span>
-        "Acá está la clave: en Python, lo que está más adentro, indentado, es lo que pertenece a esa rama del if. Sin esos espacios al principio de la línea, Python no sabe que ese fill() depende de la condición — y por eso el color nunca cambiaba."
+        "¿Y cómo sabe Python cuál es cuál? Por la sangría. Los espacios al inicio de la línea son el carril donde vas. Si escribes fill pegado al borde, te saliste de la calle, y Python te frena con un error."
       </div>
     </div>
   </div>
@@ -162,24 +148,15 @@
   <!-- FRAME 4 -->
   <div class="frame">
     <div class="frame-visual">
-      <svg width="180" height="140" viewBox="0 0 180 140">
-        <rect x="1" y="1" width="178" height="138" fill="#0D0D1A" stroke="rgba(255,255,255,0.15)"></rect>
-        <line x1="90" y1="1" x2="90" y2="139" stroke="rgba(244,244,245,0.15)"></line>
-        <line x1="1" y1="70" x2="179" y2="70" stroke="rgba(244,244,245,0.15)"></line>
-        <rect x="1" y="1" width="89" height="69" fill="rgba(255,212,59,0.15)"></rect>
-        <rect x="90" y="1" width="89" height="69" fill="rgba(47,179,80,0.15)"></rect>
-        <rect x="1" y="70" width="89" height="69" fill="rgba(75,139,190,0.15)"></rect>
-        <rect x="90" y="70" width="89" height="69" fill="rgba(226,67,41,0.15)"></rect>
-        <circle cx="120" cy="45" r="5" fill="#F4F4F5"></circle>
-      </svg>
+      <img src="img/t2-frame4-cuadrantes.jpg" alt="Lienzo dividido en cuatro cuadrantes de colores y el código con dos if anidados">
     </div>
     <div class="frame-body">
-      <div class="frame-tag"><span class="num">4</span><span class="time">2:40 – 3:20</span></div>
+      <div class="frame-tag"><span class="num">4</span><span class="time">0:43 – 0:55</span></div>
       <h3>Aplicado: hacia el proyecto de los cuatro cuadrantes</h3>
       <p>Combinando lo del Tema 1 (coordenadas) con esto: según en qué cuadrante caiga un punto, se elige un color distinto — exactamente lo que van a construir en el proyecto P2.A.</p>
       <div class="script">
         <span class="label">Guion de locución</span>
-        "Uniendo esto con lo que vimos del sistema de coordenadas: si combinamos condiciones sobre X y sobre Y, podemos saber en qué cuadrante del lienzo está un punto — y elegir un color distinto para cada uno. Eso es exactamente el proyecto que viene."
+        "Junta esto con las coordenadas: con un if sobre X y otro sobre Y sabes en qué cuadrante cae un punto, y le das un color a cada uno. Ese es el proyecto que viene."
       </div>
     </div>
   </div>
