@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía para el Front-end Developer — Ruta Python</title>
+<title>Estado de la propuesta — Ruta Python</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap">
 <style>
   * { box-sizing: border-box; }
@@ -37,120 +37,61 @@
 <div class="topbar"><a href="index.html">← Volver al mockup</a></div>
 <div class="wrap">
 
-  <h1>Guía para el Front-end Developer</h1>
-  <p>Cómo llevar la propuesta visual de <code>ruta-python-preview</code> al repo real
-  <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener">HOJA_RUTA_PYTHON_COLOMBIA</a>.
-  Esto es una referencia de dirección, no un componente para copiar y pegar tal cual — el sitio actual no usa build step ni frameworks (HTML/CSS/JS vanilla), así que la idea es mantener esa simplicidad.</p>
+  <h1>Estado de la propuesta visual</h1>
+  <p>Este documento reemplaza la antigua "Guía para el Front-end Developer". Esa guía explicaba cómo llevar el mockup al sitio
+  <a href="https://github.com/ivangomezgb/HOJA_RUTA_PYTHON_COLOMBIA" target="_blank" rel="noopener">HOJA_RUTA_PYTHON_COLOMBIA</a>
+  cuando este era una sola página. Desde el 1 de diciembre de 2026 el sitio es multipágina (<code>index.html</code> y <code>fase-1.html</code> a <code>fase-6.html</code>)
+  y adoptó casi toda la dirección visual del mockup, así que ahora lo útil es registrar <strong>qué se adoptó, qué sigue abierto y qué corregir</strong>.</p>
 
   <div class="callout">
-    Este mockup es un punto de partida para conversar con <strong>Leo y Angel</strong>, no una decisión cerrada.
-    Todo lo de acá abajo es negociable — lo importante es dejar registrado el razonamiento detrás de cada cambio.
+    Revisión hecha sobre <code>master</code> del repo de Leo (<code>59083ec</code>), leyendo <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>
+    y la estructura de <code>fase-3.html</code>. No se ejecutó el sitio en un navegador: lo que dice "no se encontró" significa que no aparece en el código revisado.
   </div>
 
-  <h2>0. Por qué cambió el enfoque</h2>
-  <p>Esta ruta va a estar vinculada al sitio oficial <a href="https://python.org.co/" target="_blank" rel="noopener">python.org.co</a> —
-  eso mueve la paleta y la tipografía de "lo que nos pareció lindo" a "lo que ya usa la marca de la comunidad". La v1 de este mockup
-  usaba una paleta propia (azul/amarillo pastel, tipografía redondeada Fredoka); esta versión hereda los valores reales
-  del sitio oficial, verificados con <code>getComputedStyle</code> sobre la página en vivo, no inventados a ojo.</p>
-  <p>También cambió el marco conceptual del selector de audiencia. La primera versión lo presentaba como dos caminos
-  paralelos ("Nunca programé" / "Ya tengo bases"), y eso se leyó — con razón — como si fuera un producto separado del
-  contenido que ya armaron Leo y Angel. El ajuste: <strong>es una sola ruta con un solo punto de llegada</strong> (formar gente
-  para desempeñarse profesionalmente en la industria tech); el selector no bifurca el sitio, elige en qué escalón de esa
-  misma escalera arranca cada persona. Mismo shell, mismo nav, misma identidad — lo que cambia con el nivel es la
-  densidad de scaffolding y el tono del copy en cada fase, no el sistema de diseño.</p>
-
-  <h2>1. Qué cambia y qué no</h2>
-  <p>El objetivo es hacer la página más accesible para gente que nunca programó, sin perder la profundidad técnica que ya tiene para quien sigue el track completo, y sin crear una identidad visual paralela a la del sitio oficial. Se toca principalmente:</p>
-  <ul>
-    <li>La paleta de colores y tipografía (tokens de <code>styles.css</code>) — ahora heredados de python.org.co</li>
-    <li>El <code>header.hero</code>: pasa de un título + párrafo a un hero con selector de punto de partida</li>
-    <li>Las tarjetas de <code>#principios</code> y <code>#ruta</code>: pasan de texto plano a tarjetas con ícono y badges de estado</li>
-    <li>El checklist (<code>#checklist</code>): se agrega una vista de progreso por bloques arriba de la lista existente</li>
-  </ul>
-  <p><strong>No se toca:</strong> <code>#modulos</code> (las fichas técnicas de Fase 3/4), <code>#py5tabla</code>, <code>#docs-oficiales</code>, <code>#practica</code>, <code>#hitos</code> ni la lógica de <code>app.js</code> — son contenido denso para quien ya está en el track, no hace falta "gamificarlos".</p>
-
-  <h2>2. Tokens de color — verificados sobre python.org.co</h2>
-  <p>Estos valores se sacaron con <code>getComputedStyle</code> directo sobre el sitio oficial en vivo (no son una estimación visual), para que lo que se proponga acá sea trazable a la fuente real:</p>
-
+  <h2>1. Ya adoptado</h2>
   <table>
-    <tr><th>Token</th><th>Valor</th><th>Uso en python.org.co</th></tr>
-    <tr><td><code>--bg</code></td><td><span class="swatch"><span class="dot" style="background:#0D0D1A"></span>#0D0D1A</span></td><td><code>body</code> background</td></tr>
-    <tr><td><code>--bg-panel</code></td><td><span class="swatch"><span class="dot" style="background:#16162E"></span>#16162E</span></td><td>fondo de tarjetas de comunidad</td></tr>
-    <tr><td><code>--text</code></td><td><span class="swatch"><span class="dot" style="background:#F4F4F5"></span>#F4F4F5</span></td><td>texto de body</td></tr>
-    <tr><td><code>--accent-yellow</code></td><td><span class="swatch"><span class="dot" style="background:#FFD43B"></span>#FFD43B</span></td><td>botón primario ("Únete a la comunidad") — el amarillo de marca de Python</td></tr>
-    <tr><td><code>--accent-blue</code></td><td><span class="swatch"><span class="dot" style="background:#4B8BBE"></span>#4B8BBE</span></td><td>subheadline ("¡Aprende, comparte y crece!") — el azul de marca de Python</td></tr>
-    <tr><td><code>--accent-green</code></td><td><span class="swatch"><span class="dot" style="background:#2FB350"></span>#2FB350</span></td><td>botón secundario ("Próximos eventos")</td></tr>
-    <tr><td><code>--radius</code></td><td>0px</td><td>todo el sitio — botones, tarjetas, chips del mapa. Nada de esquinas redondeadas.</td></tr>
+    <tr><th>Propuesta del mockup</th><th>En el sitio actual</th></tr>
+    <tr><td>Paleta heredada de python.org.co</td><td><code>styles.css</code> define <code>--color-night</code>, <code>--color-python-yellow</code>, <code>--color-python-blue-light</code>, <code>--color-accent-green</code>, más rojo, naranja y morado para la franja completa.</td></tr>
+    <tr><td>Titillium Web como única familia de texto</td><td>Se carga en <code>index.html</code> junto con Geist Mono para el código. La dependencia externa que antes había que confirmar ya quedó decidida.</td></tr>
+    <tr><td>Esquinas rectas (sin redondeo)</td><td><code>styles.css</code> no contiene ninguna regla <code>border-radius</code>.</td></tr>
+    <tr><td>Hero más visual, con progreso</td><td>Panel interactivo con estadísticas, barra de progreso y vista previa de la fase elegida, con un botón "Abrir módulo" a cada página de fase.</td></tr>
+    <tr><td>Progreso visible del checklist</td><td>Contador y barra en el menú superior, en el hero y por bloque (<code>cl-block</code>). Hoy el total es de 30 hitos.</td></tr>
+    <tr><td>Guía de instalación y entorno</td><td>Sección <code>#entorno</code>.</td></tr>
+    <tr><td>Preguntas frecuentes</td><td>Sección <code>#faq</code>.</td></tr>
+    <tr><td>Fase 4: proyecto guía de inventario</td><td>Integrado con el PR #24.</td></tr>
+    <tr><td>Accesibilidad y móvil</td><td>Integrado con el PR #25 (foco visible, teclado, contraste). El menú ahora es un índice lateral (<code>index-drawer</code>).</td></tr>
+    <tr><td>Recursos con licencia abierta</td><td>Integrado con el PR #30.</td></tr>
+    <tr><td>Shorts de Fase 3 (Temas 2 y 3)</td><td>Integrados en la sección <code>#videos</code> como <code>short-tema2-final.mp4</code> y <code>short-tema3-final.mp4</code>. Ver el punto 3 sobre las etiquetas.</td></tr>
   </table>
 
-  <p>Estos seis colores forman la franja arcoíris que corre arriba del sitio oficial (guiño a los colores de la comunidad Python), y el mockup la reutiliza como elemento decorativo — es el gesto más directo de "somos parte de la misma familia":</p>
-  <p style="display:flex; gap:4px; margin:12px 0;">
-    <span style="width:32px;height:24px;background:#E24329;"></span>
-    <span style="width:32px;height:24px;background:#F58220;"></span>
-    <span style="width:32px;height:24px;background:#FFD43B;"></span>
-    <span style="width:32px;height:24px;background:#2FB350;"></span>
-    <span style="width:32px;height:24px;background:#4B8BBE;"></span>
-    <span style="width:32px;height:24px;background:#5C4EE5;"></span>
-  </p>
+  <h2>2. Sigue abierto</h2>
+  <ul>
+    <li><strong>Selector de punto de partida</strong> ("Nunca programé antes" / "Ya tengo bases"). No aparece en ninguna página del sitio. Sigue siendo una propuesta: una sola ruta, donde el selector elige en qué escalón arrancar y no a qué producto ir.</li>
+    <li><strong>Cheat sheets por Tema.</strong> El sitio tiene una "Terminal &amp; Git Cheat Sheet" (<code>#comandos</code>), pero no la referencia corta por Tema del piloto <a href="cheatsheet-tema1.html">Fase 3, Tema 1</a>.</li>
+    <li><strong>Shorts para el resto de Temas.</strong> El piloto cubre Fase 3, Temas 1 a 3. El Short del Tema 1 todavía no está en el sitio, y falta decidir si el formato escala al resto de fases y quién lo produce.</li>
+    <li><strong>Ícono por fase.</strong> No se vieron íconos en las tarjetas de <code>#ruta</code>. Decisión pendiente desde la primera versión.</li>
+    <li><strong>Material de Drive.</strong> El mockup aún marca "falta confirmar con Angel y Leo si existe" para parte del material.</li>
+    <li><strong>Prácticas por fase y estado de las propuestas #4 a #9, #22 y #26.</strong> Falta contrastar cada una con lo ya integrado.</li>
+  </ul>
 
+  <h2>3. Por corregir en el repo de Leo</h2>
   <div class="callout warn">
-    <strong>Ojo con el contraste</strong> al agregar texto secundario. <code>rgba(244,244,245,0.6)</code> sobre <code>#0D0D1A</code>
-    da contraste sobrado (fondo casi negro + texto casi blanco), pero si en algún componente se usa un gris más apagado,
-    conviene chequearlo — ya nos pasó en la v1 con <code>#9A9384</code> sobre fondo claro (2.9:1, no pasaba WCAG AA).
+    <strong>Etiquetas de los videos.</strong> En <code>index.html</code> los dos videos de la sección <code>#videos</code> llevan <code>aria-label</code> de "Fundamentos de Deep Learning" y "Fundamentos de Computer Vision",
+    pero los archivos son los Shorts de Fase 3 (Temas 2 y 3). Los archivos <code>subtitulos-clase1-dl.vtt</code> y <code>subtitulos-clase2-cv.vtt</code> tienen el mismo desfase.
+    El PR #29 ya había corregido este tema, así que puede haber reaparecido en un merge posterior. Decisión pendiente sobre cómo resolverlo.
   </div>
 
-  <h2>3. Tipografía</h2>
-  <p>El sitio actual (<code>HOJA_RUTA_PYTHON_COLOMBIA</code>) usa la pila del sistema (<code>-apple-system, "Segoe UI", Arial...</code>) — cero dependencias externas. El sitio oficial <strong>sí</strong> carga una fuente de Google Fonts en todo el sitio, título y cuerpo por igual:</p>
-  <pre><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&amp;display=swap"&gt;</code></pre>
+  <h2>4. Historial de la propuesta (resumen)</h2>
   <ul>
-    <li><strong>Titillium Web</strong> — la única familia que usa python.org.co. H1 en weight 900 (72px, letter-spacing -1.8px), nav y botones en weight 600 uppercase con tracking ancho (~2.3px), subheadline en weight 700.</li>
+    <li>La ruta es <strong>una sola</strong>, con un solo punto de llegada: formar gente para desempeñarse en la industria tech. Nada de dos productos paralelos.</li>
+    <li>La identidad visual se hereda de <a href="https://python.org.co/" target="_blank" rel="noopener">python.org.co</a>, con valores verificados sobre el sitio en vivo y no estimados a ojo.</li>
+    <li>Los Shorts siguen el patrón de CS50: una sola idea por video, que antecede a la referencia rápida y no la reemplaza. Piezas pilotadas:
+      <a href="short-tema1.html">Tema 1</a>, <a href="short-tema2.html">Tema 2</a> y <a href="short-tema3.html">Tema 3</a>.</li>
+    <li>Contraste: todo texto secundario debe pasar WCAG AA. Ya hubo un caso que no pasaba (2.9:1) en la primera versión.</li>
   </ul>
-  <p>Como esta ruta se vincula al sitio oficial, tiene más sentido heredar esta fuente que traer una propia — es la misma decisión de identidad que la paleta de colores. Sigue siendo una dependencia externa nueva para <code>HOJA_RUTA_PYTHON_COLOMBIA</code>, así que vale confirmarlo con Leo y Angel, pero al menos ya no es una tercera fuente inventada, es la que ya usa la comunidad.</p>
-
-  <h2>4. Hero — <code>index.html</code> líneas 60–76</h2>
-  <p>Hoy es <code>&lt;h1&gt;Empeza por la guia, no por el repo&lt;/h1&gt;</code> + un párrafo. La propuesta:</p>
-  <ul>
-    <li>Headline más corto y emocional en vez de instruccional</li>
-    <li>Selector de punto de partida ("Nunca programé antes" / "Ya tengo bases") — <strong>no</strong> es una bifurcación a dos experiencias distintas, es elegir en qué escalón de la misma ruta arrancar. Cada botón ancla a una sección distinta de la misma página, no a un sitio o modo aparte.</li>
-    <li>Preview del Playground al costado del hero (hoy está al final, línea 916) — moverlo o duplicarlo arriba como "teaser" que linkee a la sección completa</li>
-  </ul>
-  <p>Ver la estructura completa en <a href="index.html">index.html</a> de este repo (sección <code>#view-desktop</code>) — es HTML/CSS plano, se puede copiar el bloque del hero directo.</p>
-
-  <h2>5. Tarjetas de <code>#ruta</code> — líneas 109–177</h2>
-  <p>Los datos ya existen tal cual en el HTML actual (número de fase, nombre, descripción, horas/semanas/herramienta, badge de estado). Lo que cambia es solo presentación:</p>
-  <ul>
-    <li>Grid de 3 columnas en vez de lista vertical, tarjetas sin esquinas redondeadas (radius 0, como todo el sitio oficial)</li>
-    <li>Badge de estado con color según el valor real: <code>Fase previa</code> → verde <code>#2FB350</code>, <code>Estas aca</code> → amarillo <code>#FFD43B</code> destacado, <code>Proximo</code> → azul <code>#4B8BBE</code>, <code>Por definir</code> → borde punteado gris translúcido</li>
-    <li>Ícono por fase (opcional) — el mockup no le puso un ícono distinto a cada fase todavía, es una decisión pendiente</li>
-  </ul>
-
-  <h2>6. Checklist gamificado — <code>#checklist</code>, línea 774</h2>
-  <p><code>app.js</code> ya persiste el progreso en <code>localStorage</code> y expone el contador "X / 70 completados" — la lógica no cambia. Lo que se agrega es una capa visual arriba de la lista existente:</p>
-  <ul>
-    <li>Un contador grande estilo "puntaje" en vez de texto plano</li>
-    <li>Barra de progreso por bloque (Bloque 0, 1, 2…) en vez de solo el número — hace falta que <code>app.js</code> exponga el conteo por bloque, no solo el total; hoy probablemente ya lo tiene internamente ya que cada bloque tiene su propio <code>0 / N</code> en el DOM</li>
-  </ul>
-
-  <h2>7. Íconos</h2>
-  <p>Todo el mockup usa SVG inline (stroke, grilla de 24px, sin emojis) para que escalen y hereden color con <code>currentColor</code>/<code>stroke</code>. Puedes copiar los <code>&lt;svg&gt;</code> directo de <code>index.html</code> — no dependen de una librería de íconos externa.</p>
-
-  <h2>8. Responsive</h2>
-  <p>El mockup incluye una vista mobile completa (ver toggle "Vista Mobile" en <a href="index.html">index.html</a>). El sitio actual ya tiene su propio manejo de sidebar responsive (<code>sidebar-fab</code>, <code>sidebar-overlay</code> según <code>DOCUMENTACION.md</code>) — esa lógica de apertura/cierre no debería tocarse, solo el contenido interno de cada sección en breakpoints angostos.</p>
-
-  <h2>9. Cheat sheets — piloto sobre CS50</h2>
-  <p>Mirando cómo CS50 (Harvard/Yale/Oxford, con David Malan) separa la clase densa de la referencia rápida que el estudiante deja abierta mientras programa, armamos un piloto de formato:
-  <a href="cheatsheet-tema1.html">Cheat sheet — Fase 3, Tema 1: Coordenadas y gráficos</a>.
-  No es una idea que reemplaza la ficha de módulo — es una pieza nueva, corta, por Tema, pensada para consulta durante la práctica, no para leer una vez.</p>
-  <p>La sintaxis py5 de esa cheat sheet está sacada directo de <code>#py5tabla</code> del sitio actual (no inventada) — incluye el aviso de qué funciones cambian a snake_case (<code>beginShape()</code> → <code>begin_shape()</code>) y cuáles quedan idénticas entre Processing y py5.</p>
-  <p>Segunda pieza del scaffolding, ya pilotada: <a href="short-tema1.html">Short — "El lienzo no es una hoja de papel"</a>, sobre el mismo Tema 1. Un Short en CS50 es un video de 5-10 min sobre UNA sola idea — como no podemos producir video desde acá, el piloto es el storyboard + guion de locución completo (4 frames, ~4 min), listo para que alguien lo grabe, más una versión leíble mientras tanto. La idea elegida para este piloto — que el origen está arriba-izquierda y Y crece hacia abajo — es a propósito la misma que la cheat sheet marca como "el error mental más común": un Short no reemplaza la referencia, la antecede.</p>
-  <p>Tercera pieza, ya pilotada sobre Tema 2 (Condicionales if): <a href="short-tema2.html">Short — "Tu código elige un camino"</a>.
-  Misma lógica de una sola idea por Short: acá la idea es que un <code>if</code> es una bifurcación visual (color A o color B, nunca los dos), con la sangría como el truco mental central — el error más común al entrar a control de flujo en Python. Cierra conectando con el proyecto real P2.A ("Cuatro cuadrantes"), para que quede claro que el Short prepara el terreno del proyecto, no lo reemplaza.</p>
-  <p>Cuarta pieza, sobre Tema 3 (Bucles for y while): <a href="short-tema3.html">Short — "El bucle necesita saber cuándo parar"</a>.
-  La idea acá es la trampa mental más común al entrar a iteración: un <code>while</code> cuya condición nunca cambia se cuelga para siempre — el contenido original de Fase 3 ya nombra esto explícitamente ("prevención de bucles infinitos"), así que el Short no inventa el riesgo, lo hace visible. Cierra mostrando por qué <code>for</code> con <code>range()</code> es más seguro por defecto, y conecta con P3.A/P3.B (patrones y mosaico Truchet), que son básicamente bucles anidados sobre esta misma idea.</p>
-  <p>Si el formato funciona, el patrón se repite por cada Tema de cada fase.</p>
 
   <h2>Créditos</h2>
-  <p>La ruta y todo su contenido pedagógico son obra de <strong>Leo y Angel</strong>, quienes vienen impulsando el proyecto — este mockup es solo una propuesta de forma, no de fondo.</p>
+  <p>La ruta y todo su contenido pedagógico son obra de <strong>Leo y Angel</strong>, quienes vienen impulsando el proyecto. Este mockup es solo una propuesta de forma, no de fondo.</p>
 
 </div>
 </body>
